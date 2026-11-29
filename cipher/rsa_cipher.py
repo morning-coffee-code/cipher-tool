@@ -1,7 +1,6 @@
 import math
 import secrets
 from typing import NamedTuple
-
 MAX_UNICODE = 0x10FFFF  
 class Key(NamedTuple):
     exponent: int
@@ -21,6 +20,8 @@ def random_prime(low: int = 2000, high: int = 5000) -> int:
         candidate = low + secrets.randbelow(high - low + 1)
         if is_prime(candidate):
             return candidate
+
+
 
 def generate_keypair() -> tuple[Key, Key]:
     """Return(public_key, private_key)."""
