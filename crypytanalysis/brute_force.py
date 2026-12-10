@@ -1,23 +1,10 @@
-"""
-Brute-Force Cryptanalysis
---------------------------
-Tries every possible key for a cipher and uses frequency_analysis to
-automatically pick out the most "English-like" result - cracking the
-message WITHOUT ever being told the key.
-"""
 
 import string
 from ciphers import caesar, vigenere
 from cryptanalysis.frequency_analysis import readability_score
-
 ALPHABET = string.ascii_uppercase
 
-
-def crack_caesar(ciphertext: str):
-    """
-    Try all 26 possible shifts. Returns a list of
-    (shift, decrypted_text, score) sorted best-first, plus the best guess.
-    """
+def crack_caesar(ciphertext: str):  
     attempts = []
     for shift in range(26):
         decrypted = caesar.decrypt(ciphertext, shift)
@@ -28,9 +15,7 @@ def crack_caesar(ciphertext: str):
     best = attempts[0]
     return attempts, best
 
-
 def _index_of_coincidence(text: str) -> float:
-    """Measures how 'clumped' letter frequencies are - helps estimate key length."""
     text = "".join(ch for ch in text.upper() if ch in ALPHABET)
     n = len(text)
     if n < 2:
@@ -41,11 +26,7 @@ def _index_of_coincidence(text: str) -> float:
 
 
 def guess_vigenere_key_length(ciphertext: str, max_len: int = 6):
-    """
-    Estimate the Vigenere key length by testing which length produces
-    the highest average index of coincidence across its columns
-    (a real key length gives clumpier, more English-like columns).
-    """
+   
     letters_only = "".join(ch for ch in ciphertext.upper() if ch in ALPHABET)
     best_len, best_ioc = 1, 0.0
 
@@ -59,11 +40,7 @@ def guess_vigenere_key_length(ciphertext: str, max_len: int = 6):
 
 
 def crack_vigenere(ciphertext: str, max_key_len: int = 6):
-    """
-    Estimates the key length, then cracks each column independently
-    as its own Caesar cipher using frequency analysis. Returns the
-    recovered key and decrypted text.
-    """
+    
     key_len = guess_vigenere_key_length(ciphertext, max_key_len)
     letters_only = "".join(ch for ch in ciphertext.upper() if ch in ALPHABET)
 
