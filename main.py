@@ -1,12 +1,6 @@
 """
 Cipher Tool - Encrypt, Decrypt, and Crack Ciphers
 ---------------------------------------------------
-A pure-Python, console-based application. No tkinter, no files, no
-database of any kind. Every key, message, and history entry lives in
-plain Python variables for the duration of the program only - this
-is VOLATILE memory, meaning everything is lost the moment the
-program exits (there is nothing written to disk).
-
 Run with:
     python main.py
 """
@@ -14,11 +8,9 @@ Run with:
 from ciphers import caesar, vigenere, custom_cipher, rsa_cipher
 from cryptanalysis.brute_force import crack_caesar, crack_vigenere
 
-# ---------------------------------------------------------------------------
+# --------------------------------------------------------------------------
 # VOLATILE (in-memory only) session storage
-# ---------------------------------------------------------------------------
-# Nothing here ever touches a file or a database - it exists only in RAM
-# while the program is running, and disappears the instant it closes.
+# -----------------------------------------------------------------------
 session_history = []      # list of dicts describing every operation performed
 rsa_keys = None            # holds (public_key, private_key) once generated, in memory only
 
@@ -26,17 +18,14 @@ rsa_keys = None            # holds (public_key, private_key) once generated, in 
 def remember(entry: dict):
     """Add an operation to the in-memory session history."""
     session_history.append(entry)
-
-
-# ---------------------------------------------------------------------------
+# -------------------------------------------------------------------
 # Display helpers
-# ---------------------------------------------------------------------------
+# ------------------------------------------------
 
 def print_header():
     print("=" * 50)
     print("=== CIPHER TOOL ===")
     print("=" * 50)
-
 
 def choose_cipher():
     print("\nChoose cipher: [1] Caesar  [2] Vigenere  [3] Custom  [4] RSA")
@@ -47,9 +36,9 @@ def pause():
     input("\nPress Enter to continue...")
 
 
-# ---------------------------------------------------------------------------
+# -------------------------------------------------------------------
 # Encrypt / Decrypt modes
-# ---------------------------------------------------------------------------
+# ------------------------------------------------------------------------
 
 def handle_encrypt():
     cipher_choice = choose_cipher()
@@ -116,7 +105,6 @@ def handle_decrypt():
 
     else:
         print("Invalid cipher choice.")
-
 
 def handle_rsa_encrypt(message):
     global rsa_keys
